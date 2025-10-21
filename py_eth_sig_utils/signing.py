@@ -12,8 +12,10 @@ def v_r_s_to_signature(v, r, s):
     return r.to_bytes(32, 'big') + s.to_bytes(32, 'big') + v.to_bytes(1, 'big')
 
 def sign_typed_data(data, private_key):
+    """TODO: Implement this function"""
     msg_hash = encode_typed_data(data)
-    return utils.ecsign(msg_hash, private_key)
+    v, r, s = utils.ecsign(msg_hash, private_key)
+    return v_r_s_to_signature(v, r, s)
 
 def recover_typed_data(data, v, r, s):
     msg_hash = encode_typed_data(data)
